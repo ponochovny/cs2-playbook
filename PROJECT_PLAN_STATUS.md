@@ -12,6 +12,9 @@
 - Реализованы scaffold, read-only Sanity data layer, дизайн каталога, страница карты, модалка раскида, practice и базовый radar viewer.
 - Основной production dataset доступен без токена.
 - Mirage и Test pack доступны; у Mirage отсутствует radar image, у Test pack отсутствуют start/end points.
+- Seed production: опубликованы 5 strategies и 6 дополнительных grenade packs для Mirage.
+- Добавлен reproducible seed script с production approval guard и server-only write token.
+- Добавлен опубликованный Mirage seed: 5 strategies и 6 новые grenade packs для UI testing.
 - Фаза owner gate, локальный Studio, стратегия-модалка, search palette, реальные медиа и production deployment ещё не готовы.
 
 ## Фаза 0 — workspace и Next.js scaffold

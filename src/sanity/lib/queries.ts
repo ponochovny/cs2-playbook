@@ -101,7 +101,7 @@ export const STRATEGY_BY_SLUG_QUERY = defineQuery(`
       crop
     },
     content,
-    "grenadePacks": coalesce(grenadePacks[]->{
+    "grenadePacks": grenadePacks[]->{
       _id,
       title,
       "slug": slug.current,
@@ -116,7 +116,7 @@ export const STRATEGY_BY_SLUG_QUERY = defineQuery(`
         hotspot,
         crop
       }
-    }, []),
+    },
     "map": map-> { _id, name, "slug": slug.current }
   }
 `);
