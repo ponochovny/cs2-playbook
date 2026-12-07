@@ -48,6 +48,17 @@ export type MapStrategy = {
   image?: SanityImage | null;
 };
 
+export type StrategyDetail = MapStrategy & {
+  content?: unknown[] | null;
+  tags: string[];
+  grenadePacks?: MapPack[] | null;
+  map?: {
+    _id: string;
+    name: string;
+    slug: string;
+  } | null;
+};
+
 export type MapPack = {
   _id: string;
   title: string;

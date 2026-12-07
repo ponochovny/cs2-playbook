@@ -10,14 +10,16 @@ import {
   getMapPacks,
   getMapStrategies,
   getPackBySlug,
+  getStrategyBySlug,
 } from "@/sanity/lib/fetch";
 import { groupByPriority } from "@/lib/grouping";
 import { PackModal } from "@/components/modals/pack-modal";
 import { StudyToggle } from "@/components/practice/study-toggle";
+import { StrategyModal } from "@/components/modals/strategy-modal";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ side?: string; pack?: string }>;
+  searchParams: Promise<{ side?: string; pack?: string; strat?: string }>;
 };
 
 export const instant = false;
@@ -36,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function MapPage({ params, searchParams }: Props) {
   const { slug } = await params;
-  const { side: sideParam, pack: packSlug } = await searchParams;
+  const { side: sideParam, pack: packSlug, strat: strategySlug } = await searchParams;
   const side = sideParam === "ct" ? "ct" : sideParam === "both" ? "both" : "t";
   let map;
 
@@ -73,6 +75,9 @@ export default async function MapPage({ params, searchParams }: Props) {
     getMapPacks(map._id),
   ]);
   const openedPack = packSlug ? await getPackBySlug(packSlug) : null;
+  const openedStrategy = strategySlug
+    ? await getStrategyBySlug(strategySlug)
+    : null;
 
   const sideFilter = side === "both"
     ? (["T", "CT"] as const)
@@ -90,6 +95,11 @@ export default async function MapPage({ params, searchParams }: Props) {
     : visiblePacks;
   const strategyGroups = groupByPriority(orderedStrategies);
   const packGroups = groupByPriority(orderedPacks);
+  const openedStrategySequence = openedStrategy
+    ? (["default", "best", "other", "specific"] as const).flatMap((key) =>
+        strategyGroups[key].filter((item) => item.side === openedStrategy.side),
+      )
+    : [];
   const groupLabels = [
     ["default", "Default"],
     ["best", "Best"],
@@ -264,7 +274,13 @@ export default async function MapPage({ params, searchParams }: Props) {
                                           <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-all group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5 group-hover/title:opacity-100" aria-hidden="true" />
                                         </Link>
                                       ) : (
-                                        <h4 className="font-bold leading-snug text-foreground">{item.title}</h4>
+                                        <Link
+                                          href={`/map/${map.slug}?side=${side}&strat=${item.slug}`}
+                                          className="group/title inline-flex items-center gap-1.5 rounded-sm font-bold leading-snug text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                        >
+                                          {item.title}
+                                          <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-all group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5 group-hover/title:opacity-100" aria-hidden="true" />
+                                        </Link>
                                       )}
                                       <p className="mt-1 text-xs text-muted-foreground">
                                         {isPack ? `${item.grenadeType} · ${item.throwType}` : item.tags.join(" · ") || "Round strategy"}
@@ -310,6 +326,13 @@ export default async function MapPage({ params, searchParams }: Props) {
       {openedPack && (
         <PackModal
           pack={openedPack}
+          closeHref={`/map/${map.slug}?side=${side}${strategySlug ? `&strat=${strategySlug}` : ""}`}
+        />
+      )}
+      {openedStrategy && (
+        <StrategyModal
+          strategy={openedStrategy}
+          siblings={openedStrategySequence}
           closeHref={`/map/${map.slug}?side=${side}`}
         />
       )}

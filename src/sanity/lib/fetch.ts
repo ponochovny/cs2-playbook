@@ -7,6 +7,7 @@ import {
   PACK_BY_SLUG_QUERY,
   PRACTICE_PACKS_QUERY,
   PRACTICE_STRATEGIES_QUERY,
+  STRATEGY_BY_SLUG_QUERY,
 } from "./queries";
 import type {
   GrenadePackDetail,
@@ -15,6 +16,7 @@ import type {
   MapPack,
   MapStrategy,
   PracticeItem,
+  StrategyDetail,
 } from "./types";
 
 const publishedOptions = {
@@ -48,6 +50,16 @@ export async function getMapPacks(mapId: string): Promise<MapPack[]> {
   return sanityClient.fetch<MapPack[]>(
     MAP_PACKS_QUERY,
     { mapId },
+    publishedOptions,
+  );
+}
+
+export async function getStrategyBySlug(
+  slug: string,
+): Promise<StrategyDetail | null> {
+  return sanityClient.fetch<StrategyDetail | null>(
+    STRATEGY_BY_SLUG_QUERY,
+    { slug },
     publishedOptions,
   );
 }

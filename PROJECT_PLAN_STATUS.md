@@ -62,20 +62,22 @@
 
 - [x] Реализовать карточки round strategies.
 - [x] Реализовать карточки grenade packs.
+- [x] Реализовать базовую URL-модалку `?strat=[slug]`.
+- [x] Реализовать linked grenade packs внутри strategy-модалки.
+- [x] Реализовать Prev/Next по priority sequence strategies.
+- [x] Реализовать Copy link и close через URL.
 - [x] Реализовать URL-модалку `?pack=[slug]`.
 - [x] Реализовать desktop/mobile layout модалки.
 - [x] Добавить lazy YouTube/Vimeo embed или Sanity file fallback.
 - [x] Добавить безопасную проверку video host.
 - [x] Добавить aim images и пустые placeholder states.
 - [x] Добавить Copy link и Studio-independent навигацию.
-- [ ] Реализовать модалку стратегии `?strat=[slug]`.
 - [ ] Реализовать вложенную модалку pack поверх strategy.
-- [ ] Реализовать Prev/Next для модалок.
-- [ ] Реализовать Browser Back для вложенных модалок.
+- [ ] Реализовать полноценный Browser Back для вложенных модалок.
 - [ ] Добавить focus trap/Esc/backdrop тесты.
 - [ ] Реализовать доступный lightbox для изображений.
 
-Результат фазы: pack-модалка работает; strategy-модалка и вложенное поведение ещё нет.
+Результат фазы: pack-модалка и базовая strategy-модалка работают; полноценное вложенное поведение модалок и lightbox ещё не готовы.
 
 ## Фаза 4 — Practice
 
@@ -180,7 +182,7 @@
 - Фаза 0: 100%
 - Фаза 1: 70%
 - Фаза 2: 75%
-- Фаза 3: 55%
+- Фаза 3: 70%
 - Фаза 4: 75%
 - Фаза 5: 35%
 - Фаза 6: 0%
