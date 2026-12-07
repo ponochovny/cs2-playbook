@@ -128,6 +128,13 @@ export default async function MapPage({ params, searchParams }: Props) {
                 {visiblePacks.length} lineups
               </span>
             </div>
+            <Link
+              href={`/map/${map.slug}/lineups?side=${side}`}
+              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-4 text-sm font-bold text-primary"
+            >
+              <Crosshair className="size-4" aria-hidden="true" />
+              Lineups map
+            </Link>
           </div>
           <nav
             className="inline-flex w-fit items-center gap-1 rounded-xl border border-white/[0.09] bg-black/25 p-1"
