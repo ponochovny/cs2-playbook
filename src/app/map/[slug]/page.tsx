@@ -13,6 +13,7 @@ import {
 } from "@/sanity/lib/fetch";
 import { groupByPriority } from "@/lib/grouping";
 import { PackModal } from "@/components/modals/pack-modal";
+import { StudyToggle } from "@/components/practice/study-toggle";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -278,6 +279,11 @@ export default async function MapPage({ params, searchParams }: Props) {
                                         {tag}
                                       </span>
                                     ))}
+                                  </div>
+                                  <div className="mt-3 border-t border-white/[0.07] pt-3">
+                                    <StudyToggle
+                                      itemKey={`${isPack ? "pack" : "strategy"}:${item.slug}`}
+                                    />
                                   </div>
                                 </div>
                               </article>

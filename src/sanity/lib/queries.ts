@@ -118,3 +118,43 @@ export const PACK_BY_SLUG_QUERY = defineQuery(`
     "map": map-> { _id, name, "slug": slug.current }
   }
 `);
+
+export const PRACTICE_STRATEGIES_QUERY = defineQuery(`
+  *[_type == "strategy" && defined(map._ref) && defined(slug.current)]
+  | order(coalesce(order, 100) asc, title asc) {
+    _id,
+    title,
+    "slug": slug.current,
+    side,
+    "labels": coalesce(labels, []),
+    "mapName": map->name,
+    "mapSlug": map->slug.current,
+    image {
+      asset-> { _id, url, metadata { lqip, dimensions { width, height } } },
+      alt,
+      hotspot,
+      crop
+    }
+  }
+`);
+
+export const PRACTICE_PACKS_QUERY = defineQuery(`
+  *[_type == "grenadePack" && defined(map._ref) && defined(slug.current)]
+  | order(coalesce(order, 100) asc, title asc) {
+    _id,
+    title,
+    "slug": slug.current,
+    side,
+    grenadeType,
+    throwType,
+    "labels": coalesce(labels, []),
+    "mapName": map->name,
+    "mapSlug": map->slug.current,
+    previewImage {
+      asset-> { _id, url, metadata { lqip, dimensions { width, height } } },
+      alt,
+      hotspot,
+      crop
+    }
+  }
+`);

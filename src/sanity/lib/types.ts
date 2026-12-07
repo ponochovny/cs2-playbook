@@ -79,3 +79,17 @@ export type GrenadePackDetail = MapPack & {
     slug: string;
   } | null;
 };
+
+export type PracticeItem = {
+  key: string;
+  title: string;
+  slug: string;
+  type: "strategy" | "pack";
+  side: "T" | "CT";
+  labels: Array<"default" | "best" | "specific">;
+  mapName: string;
+  mapSlug: string;
+  grenadeType?: "smoke" | "flash" | "molotov" | "he" | "decoy";
+  throwType?: string;
+  image?: SanityImage | null;
+};

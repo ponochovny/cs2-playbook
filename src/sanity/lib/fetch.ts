@@ -5,6 +5,8 @@ import {
   MAP_PACKS_QUERY,
   MAP_STRATEGIES_QUERY,
   PACK_BY_SLUG_QUERY,
+  PRACTICE_PACKS_QUERY,
+  PRACTICE_STRATEGIES_QUERY,
 } from "./queries";
 import type {
   GrenadePackDetail,
@@ -12,6 +14,7 @@ import type {
   MapListItem,
   MapPack,
   MapStrategy,
+  PracticeItem,
 } from "./types";
 
 const publishedOptions = {
@@ -55,4 +58,58 @@ export async function getPackBySlug(slug: string): Promise<GrenadePackDetail | n
     { slug },
     publishedOptions,
   );
+}
+
+export async function getPracticeItems(): Promise<PracticeItem[]> {
+  const [strategies, packs] = await Promise.all([
+    sanityClient.fetch<Array<{
+      _id: string;
+      title: string;
+      slug: string;
+      side: "T" | "CT";
+      labels: Array<"default" | "best" | "specific">;
+      mapName: string;
+      mapSlug: string;
+      image?: PracticeItem["image"];
+    }>>(PRACTICE_STRATEGIES_QUERY, {}, publishedOptions),
+    sanityClient.fetch<Array<{
+      _id: string;
+      title: string;
+      slug: string;
+      side: "T" | "CT";
+      labels: Array<"default" | "best" | "specific">;
+      mapName: string;
+      mapSlug: string;
+      grenadeType: PracticeItem["grenadeType"];
+      throwType: string;
+      previewImage?: PracticeItem["image"];
+    }>>(PRACTICE_PACKS_QUERY, {}, publishedOptions),
+  ]);
+
+  return [
+    ...strategies.map((item) => ({
+      key: `strategy:${item.slug}`,
+      title: item.title,
+      slug: item.slug,
+      type: "strategy" as const,
+      side: item.side,
+      labels: item.labels,
+      mapName: item.mapName,
+      mapSlug: item.mapSlug,
+      image: item.image,
+    })),
+    ...packs.map((item) => ({
+      key: `pack:${item.slug}`,
+      title: item.title,
+      slug: item.slug,
+      type: "pack" as const,
+      side: item.side,
+      labels: item.labels,
+      mapName: item.mapName,
+      mapSlug: item.mapSlug,
+      grenadeType: item.grenadeType,
+      throwType: item.throwType,
+      image: item.previewImage,
+    })),
+  ];
 }

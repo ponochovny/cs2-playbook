@@ -48,6 +48,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               >
                 Maps
               </Link>
+              <Link
+                href="/practice"
+                className="relative inline-flex h-full items-center px-3 text-xs font-semibold tracking-wide text-foreground/75 transition-colors hover:text-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-px after:scale-x-0 after:bg-primary after:transition-transform hover:after:scale-x-100"
+              >
+                Practice
+              </Link>
             </nav>
             <span className="ml-auto hidden items-center gap-2 text-[0.65rem] font-semibold tracking-[0.16em] text-muted-foreground/70 sm:inline-flex">
               <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgb(52_211_153_/_60%)]" />
