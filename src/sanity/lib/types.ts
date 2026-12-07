@@ -1,0 +1,63 @@
+export type SanityAsset = {
+  _id: string;
+  url: string;
+  metadata?: {
+    lqip?: string;
+    dimensions?: {
+      width: number;
+      height: number;
+    };
+  };
+};
+
+export type SanityImage = {
+  asset?: SanityAsset | null;
+  alt?: string;
+  hotspot?: unknown;
+  crop?: unknown;
+};
+
+export type MapListItem = {
+  _id: string;
+  name: string;
+  slug: string;
+  image?: SanityImage | null;
+  order: number;
+  strategyCount: number;
+  grenadePackCount: number;
+};
+
+export type MapDetail = {
+  _id: string;
+  name: string;
+  slug: string;
+  image?: SanityImage | null;
+  radarImage?: SanityImage | null;
+  order: number;
+  isActive: boolean;
+};
+
+export type MapStrategy = {
+  _id: string;
+  title: string;
+  slug: string;
+  side: "T" | "CT";
+  labels: Array<"default" | "best" | "specific">;
+  tags: string[];
+  order: number;
+  image?: SanityImage | null;
+};
+
+export type MapPack = {
+  _id: string;
+  title: string;
+  slug: string;
+  side: "T" | "CT";
+  grenadeType: "smoke" | "flash" | "molotov" | "he" | "decoy";
+  throwType: string;
+  labels: Array<"default" | "best" | "specific">;
+  order: number;
+  previewImage?: SanityImage | null;
+  startPoint?: { x: number; y: number } | null;
+  endPoint?: { x: number; y: number } | null;
+};

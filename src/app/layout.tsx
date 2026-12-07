@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -26,9 +27,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <header className="border-b border-border">
           <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center px-4">
-            <span className="font-heading text-xl font-bold tracking-wide">
+            <Link
+              href="/"
+              className="font-heading text-xl font-bold tracking-wide"
+              aria-label="CS2 Playbook home"
+            >
               CS2 Playbook
-            </span>
+            </Link>
           </div>
         </header>
         <main className="flex-1">{children}</main>
