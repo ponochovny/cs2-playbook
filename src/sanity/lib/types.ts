@@ -61,3 +61,21 @@ export type MapPack = {
   startPoint?: { x: number; y: number } | null;
   endPoint?: { x: number; y: number } | null;
 };
+
+export type GrenadePackDetail = MapPack & {
+  description?: unknown[] | null;
+  video?: {
+    asset?: SanityAsset | null;
+  } | null;
+  videoUrl?: string | null;
+  aimImages?: Array<{
+    asset?: SanityAsset | null;
+    caption?: string;
+    alt?: string;
+  }> | null;
+  map?: {
+    _id: string;
+    name: string;
+    slug: string;
+  } | null;
+};

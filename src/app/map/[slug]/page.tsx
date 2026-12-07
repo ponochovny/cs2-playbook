@@ -2,12 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getMapBySlug, getMapPacks, getMapStrategies } from "@/sanity/lib/fetch";
+import {
+  getMapBySlug,
+  getMapPacks,
+  getMapStrategies,
+  getPackBySlug,
+} from "@/sanity/lib/fetch";
 import { groupByPriority } from "@/lib/grouping";
+import { PackModal } from "@/components/modals/pack-modal";
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ side?: string }>;
+  searchParams: Promise<{ side?: string; pack?: string }>;
 };
 
 export const instant = false;
@@ -26,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function MapPage({ params, searchParams }: Props) {
   const { slug } = await params;
-  const { side: sideParam } = await searchParams;
+  const { side: sideParam, pack: packSlug } = await searchParams;
   const side = sideParam === "ct" ? "ct" : sideParam === "both" ? "both" : "t";
   let map;
 
@@ -50,6 +56,7 @@ export default async function MapPage({ params, searchParams }: Props) {
     getMapStrategies(map._id),
     getMapPacks(map._id),
   ]);
+  const openedPack = packSlug ? await getPackBySlug(packSlug) : null;
 
   const sideFilter = side === "both"
     ? (["T", "CT"] as const)
@@ -146,11 +153,25 @@ export default async function MapPage({ params, searchParams }: Props) {
                                   ))}
                                 </div>
                               </div>
-                              <h4 className="mt-3 text-lg font-bold">{item.title}</h4>
-                              {"grenadeType" in item && (
-                                <p className="mt-1 text-sm text-muted-foreground">
-                                  {item.grenadeType} · {item.throwType}
-                                </p>
+                              {"grenadeType" in item ? (
+                                <Link
+                                  href={`/map/${map.slug}?side=${side}&pack=${item.slug}`}
+                                  className="mt-3 block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
+                                >
+                                  <h4 className="text-lg font-bold hover:text-amber-400">{item.title}</h4>
+                                  <p className="mt-1 text-sm text-muted-foreground">
+                                    {item.grenadeType} · {item.throwType}
+                                  </p>
+                                </Link>
+                              ) : (
+                                <>
+                                  <h4 className="mt-3 text-lg font-bold">{item.title}</h4>
+                                  {"tags" in item && item.tags.length > 0 && (
+                                    <p className="mt-1 text-sm text-muted-foreground">
+                                      {item.tags.join(" · ")}
+                                    </p>
+                                  )}
+                                </>
                               )}
                             </article>
                           ))}
@@ -164,6 +185,12 @@ export default async function MapPage({ params, searchParams }: Props) {
           );
         })}
       </div>
+      {openedPack && (
+        <PackModal
+          pack={openedPack}
+          closeHref={`/map/${map.slug}?side=${side}`}
+        />
+      )}
     </section>
   );
 }
