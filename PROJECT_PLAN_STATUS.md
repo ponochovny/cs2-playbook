@@ -111,6 +111,13 @@
 - [x] Добавить Esc-сброс focus.
 - [x] Добавить явный placeholder для отсутствующего radar image.
 - [x] Не создавать фальшивые markers без endPoint.
+- [x] Масштабировать radar image и lineup markers одной scene transform.
+- [x] Реализовать hover tooltip для lineup markers.
+- [x] Реализовать рабочие Zoom in / Zoom out buttons и zoom indicator.
+- [x] Блокировать page scroll колесом внутри radar viewport.
+- [x] Закрепить markers на normalized 0–1 координатах без zoom pixel-offsets.
+- [x] Показать start→end direction arrow при radar focus.
+- [x] Загрузить Mirage radar image в Sanity и привязать к map.radarImage.
 - [ ] Реализовать normalized marker positions относительно реального radar image.
 - [ ] Развести перекрывающиеся markers.
 - [ ] Показать start point и направление стрелкой в focus.
@@ -120,7 +127,7 @@
 - [ ] Оптимизировать для 100+ markers.
 - [ ] Добавить тесты missing image/touch/focus/overlap.
 
-Результат фазы: navigation, filters и базовые controls готовы; полноценный marker/focus viewer ждёт реальные radar image и coordinates.
+Результат фазы: Mirage radar image подключён; navigation, filters и базовые controls готовы. Полноценный overlap/touch/focus-polish и реальные game coordinates требуют дальнейшей проверки.
 
 ## Фаза 6 — Owner gate и Studio
 

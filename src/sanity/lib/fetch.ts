@@ -20,7 +20,7 @@ import type {
 } from "./types";
 
 const publishedOptions = {
-  useCdn: true,
+  useCdn: false,
   perspective: "published" as const,
   stega: false,
   next: { revalidate: 300, tags: ["sanity"] },
